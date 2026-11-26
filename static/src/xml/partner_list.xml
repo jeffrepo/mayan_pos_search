@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="mayan_pos_search.PartnerList"
+       t-inherit="point_of_sale.PartnerList" t-inherit-mode="extension">
+        <xpath expr="//table/thead/tr/th[1]" position="before">
+            <th class="py-2 text-nowrap">Código de socio</th>
+        </xpath>
+        <xpath expr="//Input" position="attributes">
+            <attribute name="placeholder.translate">Buscar por nombre o código de socio...</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="mayan_pos_search.PartnerLine"
+       t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension">
+        <xpath expr="//tr/td[1]" position="before">
+            <td class="mayan-member-code text-nowrap">
+                <t t-esc="props.partner.codigo_socio or ''"/>
+            </td>
+        </xpath>
+        <xpath expr="//t[@t-if='ui.isSmall']//b[@t-esc]" position="after">
+            <div t-if="props.partner.codigo_socio" class="mayan-member-code">
+                <span>Código de socio: </span>
+                <t t-esc="props.partner.codigo_socio"/>
+            </div>
+        </xpath>
+    </t>
+</templates>
